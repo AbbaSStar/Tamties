@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAMTIES — Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'English111Custom'; /* Nama ini bebas, akan digunakan untuk memanggil font nanti */
+    src: url('fonts/English111VivaceBT.woff2') format('truetype'); /* Sesuaikan path dan nama file-nya! */
+    font-weight: normal;
+    font-style: normal;
+  }
+  :root {
+    --green-darkest: #04342C;
+    --green-dark: #0F6E56;
+    --green-mid: #1D9E75;
+    --green-light: #5DCAA5;
+    --green-pale: #E1F5EE;
+    --cream: #F7F4EE;
+    --cream-dark: #EDE9DF;
+    --ink: #1A1A17;
+    --ink-mid: #3D3D38;
+    --ink-muted: #7A7A72;
+    --white: #FFFFFF;
+    --amber: #EF9F27;
+    --amber-pale: #FAEEDA;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.25rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(247, 244, 238, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(29,158,117,0.12);
+  }
+  .nav-logo {
+    font-family: English111custom;
+    font-size: 32px; font-weight: 700;
+    color: var(--green-mid);
+    letter-spacing: -1.0px;
+  }
+
+   .nav-logo a {
+    text-decoration: none; 
+    color: var(--green-mid);
+    transition: color 0.2s;
+  }
+
+  .nav-logo a:hover {color: var(--green-darkest);}
+  
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    color: var(--ink-mid);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-mid); }
+  .nav-cta {
+    background: var(--green-darkest); color: var(--white);
+    padding: 0.6rem 1.4rem; border-radius: 100px;
+    font-size: 13px; font-weight: 500; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 5%; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--green-dark);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 500; line-height: 1.2;
+    letter-spacing: -1px; color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  .section-title em { font-style: italic; color: var(--green-mid); }
+  .section-desc {
+    font-size: 15px; color: var(--ink-muted);
+    line-height: 1.8; max-width: 560px;
+  }
+/* ARTICLE */
+.article-hero{
+    padding:10rem 5% 4rem;
+    background:var(--white);
+}
+
+.article-container{
+    max-width:900px;
+    margin:0 auto;
+}
+
+.article-category{
+    display:inline-block;
+    background:var(--green-pale);
+    color:var(--green-dark);
+    padding:6px 14px;
+    border-radius:100px;
+    font-size:12px;
+    font-weight:500;
+    margin-bottom:1rem;
+}
+
+.article-title{
+    font-family:'Fraunces', serif;
+    font-size:clamp(40px,5vw,64px);
+    line-height:1.1;
+    letter-spacing:-2px;
+    margin-bottom:1.25rem;
+}
+
+.article-meta{
+    color:var(--ink-muted);
+    font-size:14px;
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+}
+
+.article-cover{
+    margin-top:3rem;
+    border-radius:24px;
+    overflow:hidden;
+}
+
+.article-cover img{
+    width:100%;
+    display:block;
+}
+
+.article-content{
+    background:var(--white);
+    padding:5rem 5%;
+}
+
+.article-body{
+    max-width:900px;
+    margin:0 auto;
+}
+
+.article-body p{
+    font-size:18px;
+    line-height:2;
+    color:var(--ink-mid);
+    margin-bottom:1.75rem;
+}
+
+.article-body h2{
+    font-family:'Fraunces', serif;
+    font-size:34px;
+    margin:3rem 0 1rem;
+    color:var(--green-darkest);
+}
+
+.article-body blockquote{
+    border-left:4px solid var(--green-light);
+    padding:1rem 1.5rem;
+    background:var(--green-pale);
+    border-radius:0 12px 12px 0;
+    margin:2rem 0;
+    font-style:italic;
+}
+
+.article-body ul{
+    margin:1rem 0 2rem 1.5rem;
+}
+
+.article-body li{
+    margin-bottom:0.75rem;
+    line-height:1.8;
+}
+  /* CTA */
+  .cta-section {
+    background: var(--green-darkest);
+    padding: 7rem 5%; text-align: center;
+  }
+  .cta-section .section-eyebrow { color: var(--green-light); justify-content: center; }
+  .cta-section .section-title { color: var(--white); margin: 0 auto 1.25rem; max-width: 600px; }
+  .cta-section .section-desc { color: rgba(255,255,255,0.55); margin: 0 auto 2.5rem; text-align: center; }
+  .cta-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-white {
+    background: var(--white); color: var(--green-darkest);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-white:hover { background: var(--green-pale); transform: translateY(-2px); }
+  .btn-outline-white {
+    background: transparent; color: var(--white);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.2s;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.08); }
+
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); padding: 3rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: Arial, Helvetica, sans-serif; font-size: 30px;
+    font-weight: 700; color: var(--white);
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+</style>
+</head>
+<body>
+
+  <!-- navbar -->
+
+<nav>
+  <div class="nav-logo"><a href="index.html">Tamties</a></div>
+<ul class="nav-links">
+    <li><a href="index.html#tentang">Tentang</a></li>
+    <li><a href="index.html#fitur">Fitur</a></li>
+    <li><a href="index.html#aksesibilitas">Aksesibilitas</a></li>
+    <li><a href="index.html#komunitas">Komunitas</a></li>
+
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+
+    <li><a href="index.html#premium">Premium</a></li>
+</ul>
+
+<a href="#cta" class="nav-cta">
+    Mulai Menanam →
+</a>
+</nav>
+<section class="article-hero">
+
+    <div class="article-container">
+
+        <span class="article-category">
+            Motivation
+        </span>
+
+        <h1 class="article-title">
+            Memetik Kebahagiaan dari Sepetak Tanah
+        </h1>
+
+        <div class="article-meta">
+        <span>
+               21 Juni 2026 - Tim TAMTIES</span>
+        </div>
+
+        <div class="article-cover">
+            <img src="img/blog-3.webp" alt="menanam di usia senja">
+        </div>
+
+    </div>
+
+</section>
+
+<section class="article-content">
+
+    <div class="article-body">
+
+      <p>
+        Memasuki usia senja sering kali diidentikkan dengan waktu untuk beristirahat. Namun, beristirahat bukan berarti berhenti produktif atau membiarkan hari-hari berlalu tanpa aktivitas yang bermakna. Justru, masa pensiun adalah momen emas untuk mengeksplorasi kedamaian yang mungkin sulit ditemukan di masa muda yang sibuk.
+      </p>
+
+      <p>
+        Salah satu aktivitas terbaik, paling menenangkan, dan penuh manfaat untuk mengisi waktu luang di usia senja adalah menanam atau berkebun.
+      </p>
+
+      <p>
+        Berkebun bukan sekadar urusan mencangkul atau memindahkan tanah. Bagi mereka yang berada di usia indah ini, menanam adalah terapi jiwa dan raga. Mengapa aktivitas ini sangat direkomendasikan? Mari kita telusuri maknanya.
+      </p>
+
+      <h2>1. Terapi Fisik yang Menyenangkan dan Aman</h2>
+
+      <p>
+        Menjaga tubuh tetap bergerak adalah kunci kesehatan di usia senja. Berkebun adalah bentuk olahraga ringan yang sempurna (low-impact exercise).
+      </p>
+
+      <p>
+        Aktivitas seperti berjalan di antara tanaman, menyiram dengan gembor, memangkas daun kering, hingga menyemai benih melibatkan gerakan motorik yang menjaga kelenturan sendi dan kekuatan otot tanpa membebani tubuh secara berlebihan. Ditambah lagi, paparan sinar matahari pagi saat berkebun membantu tubuh memproduksi Vitamin D yang sangat penting untuk menjaga kepadatan tulang.
+      </p>
+
+      <h2>2. Obat Alami untuk Ketajaman Pikiran dan Kesehatan Mental</h2>
+
+      <p>
+        Bagi lansia, kesepian (loneliness) dan penurunan fungsi kognitif adalah tantangan yang sering muncul. Berkebun hadir sebagai penawar alami untuk kedua hal tersebut.
+      </p>
+
+      <ul>
+        <li><b>Menstimulasi Otak</b>, Mengingat jadwal menyiram, mengenali jenis tanaman, dan mempelajari cara merawatnya membuat otak tetap aktif dan melatih daya ingat.</li>
+        <li><b>Meredakan Stres</b>, Aroma tanah yang basah (petrichor) dan warna hijau tanaman terbukti secara ilmiah memicu hormon endorfin yang menciptakan rasa tenang dan bahagia.</li>
+        <li><b>Merasa Dibutuhkan</b>, Mengetahui ada makhluk hidup (tanaman) yang bergantung pada perawatan kita memberikan dorongan psikologis yang besar. Rasa "memiliki tujuan hidup" setiap pagi ini sangat baik untuk kesehatan mental.</li>
+      </ul>
+
+      <h2>3. Keajaiban Proses dan Kepuasan Memanen</h2>
+
+      <p>
+        Salah satu keindahan dari usia senja adalah kita memiliki waktu dan kesabaran yang lebih lapang. Karakteristik ini sangat cocok dengan filosofi menanam.
+      </p>
+
+      <p>
+        Melihat benih kecil yang dirawat dengan sabar perlahan pecah, tumbuh menjadi tunas, mengeluarkan daun pertama, hingga akhirnya berbunga atau berbuah, memberikan kepuasan batin yang luar biasa. Memetik cabai, tomat, atau memanen sayur hidroponik hasil keringat sendiri dari teras rumah melahirkan rasa bangga dan pencapaian yang tidak bisa dinilai dengan uang.
+      </p>
+
+      <h2>Tips Memulai Kebun Senja yang Nyaman</h2>
+
+      <p>
+        Berkebun di usia senja tidak harus melelahkan. Anda bisa mendesain kegiatan ini agar tetap aman dan nyaman:
+      </p>
+
+      <h3><b>Gunakan Pot Gantung atau Raised Bed</b></h3>
+
+      <p>
+        Buatlah tempat menanam yang posisinya agak tinggi (sejajar pinggang) menggunakan meja atau rak tanaman. Ini berguna agar Anda tidak perlu terlalu banyak membungkuk atau berjongkok yang bisa membuat lutut sakit.
+      </p>
+
+      <h3><b>Pilih Tanaman yang Minim Perawatan</b></h3>
+
+      <p>
+        Mulailah dari yang mudah tumbuh seperti lidah buaya, tanaman hias sukulen, daun bawang, sayur kangkung, atau tanaman rimbang/leunca.
+      </p>
+
+      <h3><b>Gunakan Alat yang Ringan</b></h3>
+
+      <p>
+        Pilih selang yang ringan atau semprotan air genggam yang mudah digunakan agar tangan tidak cepat lelah.
+      </p>
+
+      <blockquote>
+        “Menanam sebuah kebun adalah cara untuk percaya pada hari esok.”
+      </blockquote>
+
+      <h2>Kesimpulan</h2>
+
+      <p>
+        Usia boleh bertambah, namun semangat untuk melihat kehidupan tumbuh tidak boleh padam. Kebun tidak peduli berapa usia Anda; ia hanya merespons kasih sayang dan perhatian yang Anda berikan.
+      </p>
+
+      <p>
+        Bagi Ayah, Ibu, Kakek, atau Nenek yang membaca artikel ini, mari ambil sebuah pot kecil, isi dengan tanah, dan tanam benih pertama Anda. Mari kita jemput hari esok yang lebih sehat, lebih bahagia, dan lebih hijau dari halaman rumah sendiri. Selamat berkebun!
+      </p>
+
+    </div>
+
+</section>
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <p class="section-eyebrow" style="display:block;text-align:center;">Bergabunglah sekarang</p>
+  <h2 class="section-title">Mulai tumbuh hari ini.<br><em style="color:var(--green-light);">Bersama TAMTIES.</em></h2>
+  <p class="section-desc">"Kami percaya setiap tangan berhak merasakan tanah, merawat kehidupan, dan memanen hasilnya. TAMTIES ada untuk memastikan tidak ada satu pun yang tertinggal."</p>
+  <div class="cta-actions">
+    <a href="" class="btn-white">Unduh Aplikasi →</a>
+    <a href="index.html#tentang" class="btn-outline-white">Pelajari lebih lanjut</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tamties</div>
+  <div class="footer-links">
+    <a href="mailto:support@tamties.com">support@tamties.com</a>
+    <a href="">+62 812-3456-7890</a>
+    <a href="">Kebijakan Privasi</a>
+  </div>
+  <div class="footer-copy">© 2025 TAMTIES. Urban Farming Inklusif Indonesia.</div>
+</footer>
+
+</body>
+</html>
